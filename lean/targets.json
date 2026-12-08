@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-212241-90EA-TepehCartesianLimitedDomination",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of finite simple connected graphs $G$ and $H$, does the following equality hold?\n\n$$\n\\gamma_1^{\\mathrm{L}}(G\\square H)=\\min\\{\\gamma_1^{\\mathrm{L}}(G)n(H),\\,\\gamma_1^{\\mathrm{L}}(H)n(G)\\}.\n$$",
+          "title": "Tepeh’s Problem 14 on 1-limited domination in Cartesian products",
+          "value": "Tepeh’s Theorem 7 gives the proposed expression as an upper bound. The question asks whether two connected factors always attain this bound at $k=1$, as in the exact cases computed in the paper."
+        },
+        "zh": {
+          "statement": "对任意两个有限简单连通图 $G$ 和 $H$，下列等式是否总成立？\n\n$$\n\\gamma_1^{\\mathrm{L}}(G\\square H)=\\min\\{\\gamma_1^{\\mathrm{L}}(G)n(H),\\,\\gamma_1^{\\mathrm{L}}(H)n(G)\\}.\n$$",
+          "title": "Tepeh 的问题 14：笛卡尔积图的 1-限制支配数",
+          "value": "Tepeh 的定理 7 给出等式右侧的一般上界。论文求出精确值的 $k=1$ 情形都取到了这个上界。原题问任意两个连通因子在 $k=1$ 时是否都能取到该上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aleksandra Tepeh"
+        ],
+        "locator": "arXiv:2606.22428v2, §5 (Conclusion), Problem 14, printed and PDF p. 14.",
+        "path": "README.md",
+        "prior_credit": "Aleksandra Tepeh posed the equality question as Problem 23 in v1 and Problem 14 in v2. The v2 paper credits Božović, Radić, Kovijanić-Vukićević and Tepeh with introducing k-limited domination and gives the proposed expression as an upper bound in Theorem 7. TrureTuring formalized the refutation with a clique joined by a bridge to a ten-vertex path. For two copies of the 21-vertex factor, the product minimum is at most 313 and the proposed value is 315.",
+        "revision": "31dd8aeb446ebef859b4710fbe14036facf67c20",
+        "sha256": "82757fbab70813e7ddbbfe4d0742e1036a88bc6749f9fbd4aca1c16f0eee3e49"
+      },
+      "state": "preparing",
+      "target_digest": "5931341cc47363514eaa23d41f2810f842249d2cce5aa0046e67bd88c7871947"
+    }
+  }
 }
