@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One-vertex graphs are allowed. Connected supplies a nonempty carrier.",
+      "clause": "connected-factors",
+      "conclusion": "The universal proposition asks for the displayed equality under the two connectedness hypotheses.",
+      "definitions": "Fintype gives the finite carriers and SimpleGraph gives symmetric, loopless adjacency.",
+      "dependencies": "Mathlib Fintype, SimpleGraph and SimpleGraph.Connected.",
+      "hypotheses": "Connected is imposed separately on G and H. Neither factor has an imposed order or degree bound.",
+      "nonvacuity": "The hypotheses hold for a single vertex and for nontrivial connected graphs.",
+      "quantifiers": "The two vertex types and the two graphs range independently over all pairs.",
+      "scope_and_credit": "Tepeh v2 §5 Problem 14 supplies connectedness and §2 supplies finite simplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For D equal to the whole carrier, the first disjunct holds for every vertex.",
+      "clause": "domination",
+      "conclusion": "The first conjunct is exactly ordinary domination.",
+      "definitions": "The first disjunct permits v in D. For an outside vertex it reduces to the neighbor witness.",
+      "dependencies": "Mathlib finite set membership and SimpleGraph.Adj.",
+      "hypotheses": "D is a finite vertex set of the graph in question.",
+      "nonvacuity": "In a nonempty graph, the empty set fails this domination condition.",
+      "quantifiers": "Every vertex v outside D must have some neighbor w in D.",
+      "scope_and_credit": "Tepeh v2 §2 p. 3 gives this definition before adding the k-limited condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero outside neighbors are allowed.",
+      "clause": "one-limited",
+      "conclusion": "At most one outside neighbor is permitted for each selected vertex.",
+      "definitions": "Taking the set difference with D leaves exactly the open neighbors of u outside D.",
+      "dependencies": "Mathlib SimpleGraph.neighborFinset, finset difference and cardinality.",
+      "hypotheses": "The bound applies to selected vertices u, with k fixed to 1.",
+      "nonvacuity": "The whole vertex set has zero outside neighbors at every vertex.",
+      "quantifiers": "Every selected vertex u is subject to the cardinality bound.",
+      "scope_and_credit": "The condition is the k=1 instance of the parameter credited to Božović, Radić, Kovijanić-Vukićević and Tepeh in reference [2].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set is always feasible, including on the empty carrier for this auxiliary definition.",
+      "clause": "minimum-cardinality",
+      "conclusion": "The natural-number infimum is the attained minimum size of a 1-limited dominating set.",
+      "definitions": "The natural-number infimum of this nonempty set is its least member.",
+      "dependencies": "Mathlib Nat.sInf_mem and Nat.sInf_le give attainment and minimality.",
+      "hypotheses": "Fintype makes every subset of the vertex set representable by a Finset.",
+      "nonvacuity": "Finset.univ supplies a member of the feasible cardinality set.",
+      "quantifiers": "The feasible natural numbers are exactly cardinalities of finite vertex sets satisfying both conditions.",
+      "scope_and_credit": "Section 2 p. 3 defines the minimum over all k-limited dominating sets. This target uses k=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton factor contributes no edges in its own direction.",
+      "clause": "cartesian-product",
+      "conclusion": "The left-hand value is the 1-limited domination minimum of this Cartesian product.",
+      "definitions": "SimpleGraph.boxProd has an edge exactly when one coordinate is fixed and the other follows a factor edge.",
+      "dependencies": "Mathlib SimpleGraph.boxProd and SimpleGraph.boxProd_adj.",
+      "hypotheses": "The factor graphs use the same finite carriers as in the universal statement.",
+      "nonvacuity": "Connected factors each have a vertex, so product vertices exist.",
+      "quantifiers": "Vertices of the product are arbitrary ordered pairs of factor vertices.",
+      "scope_and_credit": "The product convention is stated in Tepeh v2 §2 p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal factors give equal terms in the minimum. Singleton factors also fall within the statement.",
+      "clause": "order-scaled-equality",
+      "conclusion": "The product minimum equals the smaller of the two cross-scaled factor minima.",
+      "definitions": "With G on V and H on W, Fintype.card W is n(H) and Fintype.card V is n(G).",
+      "dependencies": "The local gamma definition, natural-number multiplication and min, and Mathlib Fintype.card.",
+      "hypotheses": "Both factors are finite, simple and connected, and all three minima are at k=1.",
+      "nonvacuity": "All orders and minima are defined, including for connected graphs with a single vertex.",
+      "quantifiers": "This equality is asserted for every pair of connected factors by the enclosing binders.",
+      "scope_and_credit": "Aleksandra Tepeh asked the equality in v2 Problem 14 and v1 Problem 23. Theorem 7 gives the upper inequality. The fixed TrureTuring refutation is separate later work.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "476444c587228d22393d94335dd09602fe45899f5b8e0e7601a814695f3c5548",
+  "repository": "lean4human/L4H-20261208-212241-90EA-TepehCartesianLimitedDomination",
+  "reviewer_operation": "site-review-jogxAWZrX8WSLgqv6Z6Fg1zsVCYhDLeZJI-r8YUFuaI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In the fixed v2 PDF, §5 p. 14 asks whether the equality holds for all connected graphs G and H, and §2 p. 3 supplies the finite simple graph convention and definitions. Every vertex outside D must have a neighbor in D, and each vertex inside D has at most one outside neighbor at k=1. The feasible set sizes have an attained minimum because the full vertex set is feasible. Cartesian adjacency changes one coordinate along an edge of its factor and holds the other fixed. The displayed formula takes the smaller of the two factor minima scaled by the other factor's order. The frozen manuscript and Target.lean preserve these clauses and both connectedness hypotheses. The v1 Problem 23 is the same question. Theorem 7 supplies the upper inequality in v2. Problem 13 concerns NP-completeness and the ensuing Table 3 research direction concerns hypercube values. The fixed upstream refutation addresses the full proposition as subsequent work.",
+  "source_digest": "82757fbab70813e7ddbbfe4d0742e1036a88bc6749f9fbd4aca1c16f0eee3e49",
+  "target_id": "proposition"
+}
