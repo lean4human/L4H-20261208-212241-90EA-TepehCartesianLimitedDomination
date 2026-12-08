@@ -24,6 +24,30 @@
           "value": "Tepeh 的定理 7 给出等式右侧的一般上界。论文求出精确值的 $k=1$ 情形都取到了这个上界。原题问任意两个连通因子在 $k=1$ 时是否都能取到该上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Singleton connected factors are included. The whole vertex set is feasible for every finite graph, so the set of feasible cardinalities has an attained minimum.",
+        "correspondence": {
+          "conclusion": "The product minimum equals the minimum of the two factor minima each multiplied by the order of the other factor.",
+          "correspondence": "The frozen README and both portal translations give the same question. The official Lean target states its asserted equality with the corresponding independent vertex carriers and graph hypotheses.",
+          "definitions": "Section 2 p. 3 gives finite simple graphs, vertex order, ordinary domination, the k-limited condition, the least feasible cardinality and the Cartesian product on pairs.",
+          "hypotheses": "The two factors are arbitrary finite simple connected graphs. The fixed parameter k equals one.",
+          "reviewer": "site-review-jogxAWZrX8WSLgqv6Z6Fg1zsVCYhDLeZJI-r8YUFuaI",
+          "scope": "The target covers the full question of v2 Problem 14, also v1 Problem 23. The v1 grid question is treated by v2 Theorem 10. V2 Problem 13 and the Table 3 hypercube questions have distinct scopes.",
+          "source_statement": "Aleksandra Tepeh, arXiv:2606.22428v2, §5, Problem 14 on p. 14, asks whether the displayed equality holds for all connected graphs G and H."
+        },
+        "dependencies": "The frozen target imports Mathlib. Fintype, SimpleGraph, Finset and the natural-number infimum suffice to state the proposition.",
+        "domains": "Two independent finite vertex types carry simple graphs. Domination is evaluated on finite vertex sets, and the minima and orders are natural numbers.",
+        "evidence": {
+          "audit_sha256": "a537f3e195d1df9db6b84de8948d102516d937f1d8652793bf4faeecdf80418d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "476444c587228d22393d94335dd09602fe45899f5b8e0e7601a814695f3c5548"
+        },
+        "nonvacuity": "Two singleton graphs satisfy the premises. Nontrivial connected examples also lie in the domain, including the 21-vertex factor in the independent refutation.",
+        "preparer": "site-publication-31dd8aeb446ebef859b4710fbe14036facf67c20",
+        "reviewer": "site-review-jogxAWZrX8WSLgqv6Z6Fg1zsVCYhDLeZJI-r8YUFuaI",
+        "source_sha256": "82757fbab70813e7ddbbfe4d0742e1036a88bc6749f9fbd4aca1c16f0eee3e49",
+        "target_digest": "5931341cc47363514eaa23d41f2810f842249d2cce5aa0046e67bd88c7871947"
+      },
       "source": {
         "authors": [
           "Aleksandra Tepeh"
@@ -34,7 +58,7 @@
         "revision": "31dd8aeb446ebef859b4710fbe14036facf67c20",
         "sha256": "82757fbab70813e7ddbbfe4d0742e1036a88bc6749f9fbd4aca1c16f0eee3e49"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5931341cc47363514eaa23d41f2810f842249d2cce5aa0046e67bd88c7871947"
     }
   }

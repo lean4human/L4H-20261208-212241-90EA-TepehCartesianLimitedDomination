@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of finite simple connected graphs $G$ and $H$, does the following equality hold?",
+      "id": "connected-factors",
+      "lean_fragment": "∀ (V W : Type) [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W),\n    G.Connected → H.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every vertex of $V(X)\\setminus D$ has a neighbor in $D$",
+      "id": "domination",
+      "lean_fragment": "(∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $u\\in D$ has at most one neighbor in $V(X)\\setminus D$.",
+      "id": "one-limited",
+      "lean_fragment": "∀ u ∈ D, ((G.neighborFinset u) \\ D).card ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is the minimum of $|D|$ over all such sets.",
+      "id": "minimum-cardinality",
+      "lean_fragment": "sInf {n : ℕ | ∃ D : Finset V, TepehProblem14.IsOneLimitedDominating G D ∧ D.card = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Cartesian product $G\\square H$ has vertex set $V(G)\\times V(H)$. Two vertices are adjacent when they agree in one coordinate and their other coordinates are adjacent in the corresponding factor.",
+      "id": "cartesian-product",
+      "lean_fragment": "(G □ H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\gamma_1^{\\mathrm{L}}(G\\square H)=\\min\\{\\gamma_1^{\\mathrm{L}}(G)n(H),\\,\\gamma_1^{\\mathrm{L}}(H)n(G)\\}.",
+      "id": "order-scaled-equality",
+      "lean_fragment": "TepehProblem14.gamma (G □ H) =\n        min (TepehProblem14.gamma G * Fintype.card W) (TepehProblem14.gamma H * Fintype.card V)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-31dd8aeb446ebef859b4710fbe14036facf67c20",
+  "reading": {
+    "en": {
+      "contribution": "This target states the universal equality for finite simple connected factors, with the domination condition and the one-outside-neighbor restriction built into the minimum.",
+      "credit": "Aleksandra Tepeh posed the question in 2026 as v1 Problem 23 and v2 Problem 14. Tepeh credits Božović, Radić, Kovijanić-Vukićević and Tepeh with introducing k-limited domination. The subsequent Lean refutation is in TrureTuring.",
+      "motivation": "Theorem 7 gives an upper bound obtained from either factor. Tepeh asks whether connected factors always attain that bound at k=1.",
+      "statement": "For every pair of finite simple connected graphs $G$ and $H$, does the following equality hold?\n\n$$\n\\gamma_1^{\\mathrm{L}}(G\\square H)=\\min\\{\\gamma_1^{\\mathrm{L}}(G)n(H),\\,\\gamma_1^{\\mathrm{L}}(H)n(G)\\}.\n$$",
+      "title": "Tepeh’s Problem 14 on 1-limited domination in Cartesian products"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述任意两个有限简单连通因子的普遍等式。最小值同时受集外顶点支配条件和每个集内顶点至多有一个集外邻点的条件约束。",
+      "credit": "Aleksandra Tepeh 于 2026 年在初版问题 23 提出等式，第二版编为问题 14。论文将 k-限制支配的引入归功于 Božović、Radić、Kovijanić-Vukićević 和 Tepeh。后续 Lean 否证来自 TrureTuring。",
+      "motivation": "定理 7 用任一因子的限制支配集构造积图的上界。Tepeh 询问当 k=1 时，两个连通因子是否总能取到该上界。",
+      "statement": "对任意两个有限简单连通图 $G$ 和 $H$，下列等式是否总成立？\n\n$$\n\\gamma_1^{\\mathrm{L}}(G\\square H)=\\min\\{\\gamma_1^{\\mathrm{L}}(G)n(H),\\,\\gamma_1^{\\mathrm{L}}(H)n(G)\\}.\n$$",
+      "title": "Tepeh 的问题 14：笛卡尔积图的 1-限制支配数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-212241-90EA-TepehCartesianLimitedDomination",
+  "review_scope": {
+    "boundary_cases": "Singleton connected factors are included. The whole vertex set is feasible for every finite graph, so the set of feasible cardinalities has an attained minimum.",
+    "correspondence": {
+      "conclusion": "The product minimum equals the minimum of the two factor minima each multiplied by the order of the other factor.",
+      "correspondence": "The frozen README and both portal translations give the same question. The official Lean target states its asserted equality with the corresponding independent vertex carriers and graph hypotheses.",
+      "definitions": "Section 2 p. 3 gives finite simple graphs, vertex order, ordinary domination, the k-limited condition, the least feasible cardinality and the Cartesian product on pairs.",
+      "hypotheses": "The two factors are arbitrary finite simple connected graphs. The fixed parameter k equals one.",
+      "reviewer": "site-review-jogxAWZrX8WSLgqv6Z6Fg1zsVCYhDLeZJI-r8YUFuaI",
+      "scope": "The target covers the full question of v2 Problem 14, also v1 Problem 23. The v1 grid question is treated by v2 Theorem 10. V2 Problem 13 and the Table 3 hypercube questions have distinct scopes.",
+      "source_statement": "Aleksandra Tepeh, arXiv:2606.22428v2, §5, Problem 14 on p. 14, asks whether the displayed equality holds for all connected graphs G and H."
+    },
+    "dependencies": "The frozen target imports Mathlib. Fintype, SimpleGraph, Finset and the natural-number infimum suffice to state the proposition.",
+    "domains": "Two independent finite vertex types carry simple graphs. Domination is evaluated on finite vertex sets, and the minima and orders are natural numbers.",
+    "nonvacuity": "Two singleton graphs satisfy the premises. Nontrivial connected examples also lie in the domain, including the 21-vertex factor in the independent refutation.",
+    "preparer": "site-publication-31dd8aeb446ebef859b4710fbe14036facf67c20",
+    "reviewer": "site-review-jogxAWZrX8WSLgqv6Z6Fg1zsVCYhDLeZJI-r8YUFuaI",
+    "source_sha256": "82757fbab70813e7ddbbfe4d0742e1036a88bc6749f9fbd4aca1c16f0eee3e49",
+    "target_digest": "5931341cc47363514eaa23d41f2810f842249d2cce5aa0046e67bd88c7871947"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aleksandra Tepeh"
+    ],
+    "locator": "arXiv:2606.22428v2, §5 (Conclusion), Problem 14, printed and PDF p. 14.",
+    "path": "README.md",
+    "prior_credit": "Aleksandra Tepeh posed the equality question as Problem 23 in v1 and Problem 14 in v2. The v2 paper credits Božović, Radić, Kovijanić-Vukićević and Tepeh with introducing k-limited domination and gives the proposed expression as an upper bound in Theorem 7. TrureTuring formalized the refutation with a clique joined by a bridge to a ten-vertex path. For two copies of the 21-vertex factor, the product minimum is at most 313 and the proposed value is 315.",
+    "revision": "31dd8aeb446ebef859b4710fbe14036facf67c20",
+    "sha256": "82757fbab70813e7ddbbfe4d0742e1036a88bc6749f9fbd4aca1c16f0eee3e49"
+  },
+  "source_digest": "82757fbab70813e7ddbbfe4d0742e1036a88bc6749f9fbd4aca1c16f0eee3e49",
+  "sources": {
+    "README.md": {
+      "sha256": "82757fbab70813e7ddbbfe4d0742e1036a88bc6749f9fbd4aca1c16f0eee3e49"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe definitions of 1-limited domination and its minimum are adapted from\nTrureTuring (Apache-2.0), commit dd00a190971a4162f6412ee7601c5951db55ab4e.\n-/\n\n/-- Every vertex outside `D` has a neighbor in `D`, and each vertex in `D`\nhas at most one neighbor outside `D`. -/\nnoncomputable def TepehProblem14.IsOneLimitedDominating {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (D : Finset V) : Prop := by\n  classical\n  exact (∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w) ∧\n    ∀ u ∈ D, ((G.neighborFinset u) \\ D).card ≤ 1\n\n/-- The least cardinality of a 1-limited dominating set.\nThe full vertex set is feasible, so the infimum is attained. -/\nnoncomputable def TepehProblem14.gamma {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ D : Finset V, TepehProblem14.IsOneLimitedDominating G D ∧ D.card = n}\n\n/-- The asserted equality in Aleksandra Tepeh's arXiv:2606.22428v2, §5, Problem 14. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V W : Type) [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W),\n    G.Connected → H.Connected →\n      TepehProblem14.gamma (G □ H) =\n        min (TepehProblem14.gamma G * Fintype.card W) (TepehProblem14.gamma H * Fintype.card V)\n",
+    "state": "preparing",
+    "target_digest": "5931341cc47363514eaa23d41f2810f842249d2cce5aa0046e67bd88c7871947"
+  },
+  "target_id": "proposition"
+}
